@@ -4,10 +4,6 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      pr_branch:
-        description: 'PR/Source branch to test'
-        required: true
-        default: 'main'
       target_branch:
         description: 'Target branch to compare against'
         required: true
@@ -31,7 +27,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: pr-branch
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.pr_branch || '' }}
 
       - name: Checkout target branch
         uses: actions/checkout@v4
